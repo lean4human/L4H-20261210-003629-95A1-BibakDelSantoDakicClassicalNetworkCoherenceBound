@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003629-95A1-BibakDelSantoDakicClassicalNetworkCoherenceBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $n\\ge 2$. For $\\gamma\\in[0,1]$ and binary probability mass functions $p_i,q_i$ for $1\\le i\\le n$, define a distribution on strings $a\\in\\{0,1\\}^n$ by\n\n$$\nr(a)=\\gamma\\prod_{i=1}^{n}p_i(a_i)+(1-\\gamma)\\prod_{i=1}^{n}q_i(a_i).\n$$\n\nLet $E_n$ and $O_n$ be the sets of strings with even and odd Hamming weight, respectively. In each sum below, take all ordered pairs of distinct strings in the indicated set.\n\n$$\nC_n(r)=\\frac12\\left|\n\\sum_{\\substack{a,b\\in E_n\\\\a\\ne b}}r(a)r(b)\n-\n\\sum_{\\substack{a,b\\in O_n\\\\a\\ne b}}r(a)r(b)\n\\right|.\n$$\n\nProve that for every $n\\ge 2$, the maximum of $C_n(r)$ over these mixtures is $1/4$. That is, every admissible mixture has $C_n(r)\\le 1/4$, and some admissible mixture has $C_n(r)=1/4$.",
+          "title": "Bibak–Del Santo–Dakić conjecture on the classical network coherence maximum",
+          "value": "The conjecture fixes the sharp classical threshold of the nonlinear coherence witness in the paper’s postselected ring model for each $n\\ge 2$."
+        },
+        "zh": {
+          "statement": "固定整数 $n\\ge 2$。取 $\\gamma\\in[0,1]$，对每个 $1\\le i\\le n$ 取二元概率质量函数 $p_i,q_i$。对串 $a\\in\\{0,1\\}^n$ 定义混合分布\n\n$$\nr(a)=\\gamma\\prod_{i=1}^{n}p_i(a_i)+(1-\\gamma)\\prod_{i=1}^{n}q_i(a_i).\n$$\n\n令 $E_n$ 和 $O_n$ 分别为汉明重量为偶数和奇数的串的集合。下式中，每个求和遍历相应集合内所有由不同串组成的有序对。\n\n$$\nC_n(r)=\\frac12\\left|\n\\sum_{\\substack{a,b\\in E_n\\\\a\\ne b}}r(a)r(b)\n-\n\\sum_{\\substack{a,b\\in O_n\\\\a\\ne b}}r(a)r(b)\n\\right|.\n$$\n\n证明对每个 $n\\ge 2$，$C_n(r)$ 在上述混合分布中的最大值都是 $1/4$。也就是说，每个允许的混合分布均满足 $C_n(r)\\le 1/4$，且至少有一个允许的混合分布满足 $C_n(r)=1/4$。",
+          "title": "Bibak–Del Santo–Dakić 关于经典网络相干性最大值的猜想",
+          "value": "该猜想确定了论文中经后选择的环形网络模型的非线性相干性见证量在每个 $n\\ge 2$ 时的精确经典阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fatemeh Bibak",
+          "Flavio Del Santo",
+          "Borivoje Dakić"
+        ],
+        "locator": "arXiv:2407.11122v1, p. 5, “Generalization of the inequality to n parties,” the paragraph beginning “We obtained classical bound” after Eq. (21). Eq. (19) defines the mixtures and Eq. (20) defines the merit. In the v1 source main.tex, these are lines 277–278, 248–253 and 263–271, respectively.",
+        "path": "README.md",
+        "prior_credit": "Bibak, Del Santo and Dakić report numerical optimization for $2\\le n\\le 10$ and conjecture the same maximum for all $n$. TrureTuring issue #21125 records the formulation for $n\\ge 2$. The fixed Lean theorem D5.S3.QuantumBounds.NetworkCoherenceClassicalBound.result at b253d330cf4d798996da941c53ba792e34f46e40 proves the upper bound and attainment for every such dimension.",
+        "revision": "803dd77dfe252f5ad1a6a53d9d31a3336437563e",
+        "sha256": "3b3ee43b129bfd06a5b96b52c1105109b3bd5a6306791bfbe161aa0e207dba4f"
+      },
+      "state": "preparing",
+      "target_digest": "919efd4fb99206fa33477a9c155471889010384a883642988dd58db1176a733f"
+    }
+  }
 }
