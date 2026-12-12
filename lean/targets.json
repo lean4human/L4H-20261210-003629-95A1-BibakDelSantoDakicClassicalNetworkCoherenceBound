@@ -24,6 +24,30 @@
           "value": "该猜想断言，在论文的后选择环形网络模型中，只要至少有两方，无论参与方数是多少，非线性相干性见证量的精确经典阈值都是四分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "Two parties are included, as in Appendix A. The closed mixing interval includes both endpoints, and the local laws include deterministic binary outcomes. Counts of zero and one have no distinct strings of the same parity.",
+        "correspondence": {
+          "conclusion": "For each permitted party count, every attainable coherence merit is at most one quarter and an admissible mixture attains one quarter.",
+          "correspondence": "Lean uses Boolean strings, parity of the sum of Boolean bits, finite products and sums, and the greatest element of the set of attainable real merits.",
+          "definitions": "Equation 19 mixes two products of binary marginal laws with complementary weights. Equation 20 takes half the absolute difference of the even and odd distinct ordered pair sums.",
+          "hypotheses": "The party count is a natural number at least two. The real weight lies in the closed unit interval, and each of the two marginal laws at every coordinate is nonnegative and sums to one.",
+          "reviewer": "site-review-SNHQMRq7zuQEw5fx6-bHd2Adiu7RiRxcCHNuwdUljDA",
+          "scope": "The conjecture concerns the postselected classical ring model represented by the two product components in equation 19. The paper discusses the quantum value and physical realization separately.",
+          "source_statement": "In the paragraph after equation 21 on page five of arXiv version one, Bibak, Del Santo and Dakić conjecture that the classical maximum is one quarter for every party count in the network setting."
+        },
+        "dependencies": "The target imports Mathlib and defines its own binary probability law, parity, mixture and merit. The fixed Trureturing theorem is cited separately as the complete later proof.",
+        "domains": "The outer variable is a natural party count. A string is a function from its finite set of coordinates to two Boolean values, and all probabilities, weights and merits are real.",
+        "evidence": {
+          "audit_sha256": "38b264106dfc11da077f497cf8a0a411bc28787009ca4fd8197ff887071694ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "126f76459789fd1c310f578891ee059dbe6dbdc442121d0670725ac1f26213b2"
+        },
+        "nonvacuity": "Deterministic binary laws give admissible mixtures for each allowed party count. Appendix A gives a two-party attaining instance, and the cited theorem supplies attainment at every allowed count.",
+        "preparer": "site-publication-7babde4171be996b2a366806c75b02c092c082d4",
+        "reviewer": "site-review-SNHQMRq7zuQEw5fx6-bHd2Adiu7RiRxcCHNuwdUljDA",
+        "source_sha256": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb",
+        "target_digest": "919efd4fb99206fa33477a9c155471889010384a883642988dd58db1176a733f"
+      },
       "source": {
         "authors": [
           "Fatemeh Bibak",
@@ -36,7 +60,7 @@
         "revision": "7babde4171be996b2a366806c75b02c092c082d4",
         "sha256": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "919efd4fb99206fa33477a9c155471889010384a883642988dd58db1176a733f"
     }
   }

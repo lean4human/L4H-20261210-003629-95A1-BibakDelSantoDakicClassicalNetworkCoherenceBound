@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $n\\ge 2$.",
+      "id": "party-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of parties is an integer $n\\ge 2$. Each coordinate has binary outcomes. The mixing weight is $\\gamma\\in[0,1]$, and each $p_i,q_i$ is a probability mass function on $\\{0,1\\}$ with nonnegative values summing to one.",
+      "id": "admissible-laws",
+      "lean_fragment": "    IsGreatest {c : ℝ | ∃ γ ∈ Set.Icc (0 : ℝ) 1, ∃ p q : Fin n → Bool → ℝ,\n      (∀ i, BibakNetworkCoherence.probability (p i)) ∧\n      (∀ i, BibakNetworkCoherence.probability (q i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an integer $n\\ge 2$. For $\\gamma\\in[0,1]$ and binary probability mass functions $p_i,q_i$ for $1\\le i\\le n$, define a distribution on strings $a\\in\\{0,1\\}^n$ by\n\n$$\nr(a)=\\gamma\\prod_{i=1}^{n}p_i(a_i)+(1-\\gamma)\\prod_{i=1}^{n}q_i(a_i).\n$$",
+      "id": "two-product-mixture",
+      "lean_fragment": "noncomputable def BibakNetworkCoherence.classicalMixture\n    (n : ℕ) (γ : ℝ) (p q : Fin n → Bool → ℝ) (a : Fin n → Bool) : ℝ :=\n  γ * (∏ i, p i (a i)) + (1 - γ) * (∏ i, q i (a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_n$ and $O_n$ be the sets of strings with even and odd Hamming weight, respectively. In each sum below, take all ordered pairs of distinct strings in the indicated set.\n\n$$\nC_n(r)=\\frac12\\left|\n\\sum_{\\substack{a,b\\in E_n\\\\a\\ne b}}r(a)r(b)\n-\n\\sum_{\\substack{a,b\\in O_n\\\\a\\ne b}}r(a)r(b)\n\\right|.\n$$",
+      "id": "coherence-merit",
+      "lean_fragment": "def BibakNetworkCoherence.parity {n : ℕ} (a : Fin n → Bool) : ℕ :=\n  (∑ i, (a i).toNat) % 2\n\nnoncomputable def BibakNetworkCoherence.classicalMixture\n    (n : ℕ) (γ : ℝ) (p q : Fin n → Bool → ℝ) (a : Fin n → Bool) : ℝ :=\n  γ * (∏ i, p i (a i)) + (1 - γ) * (∏ i, q i (a i))\n\nnoncomputable def BibakNetworkCoherence.coherenceMerit\n    (n : ℕ) (r : (Fin n → Bool) → ℝ) : ℝ :=\n  (1 / 2) * |(∑ a ∈ Finset.univ.filter (fun a => BibakNetworkCoherence.parity a = 0),\n    ∑ b ∈ Finset.univ.filter (fun b => BibakNetworkCoherence.parity b = 0),\n      if a ≠ b then r a * r b else 0) -\n    ∑ a ∈ Finset.univ.filter (fun a => BibakNetworkCoherence.parity a = 1),\n    ∑ b ∈ Finset.univ.filter (fun b => BibakNetworkCoherence.parity b = 1),\n      if a ≠ b then r a * r b else 0|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every admissible mixture has $C_n(r)\\le 1/4$",
+      "id": "sharp-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    IsGreatest {c : ℝ | ∃ γ ∈ Set.Icc (0 : ℝ) 1, ∃ p q : Fin n → Bool → ℝ,\n      (∀ i, BibakNetworkCoherence.probability (p i)) ∧\n      (∀ i, BibakNetworkCoherence.probability (q i)) ∧\n      c = BibakNetworkCoherence.coherenceMerit n\n        (BibakNetworkCoherence.classicalMixture n γ p q)} (1 / 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some admissible mixture has $C_n(r)=1/4$.",
+      "id": "attainment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    IsGreatest {c : ℝ | ∃ γ ∈ Set.Icc (0 : ℝ) 1, ∃ p q : Fin n → Bool → ℝ,\n      (∀ i, BibakNetworkCoherence.probability (p i)) ∧\n      (∀ i, BibakNetworkCoherence.probability (q i)) ∧\n      c = BibakNetworkCoherence.coherenceMerit n\n        (BibakNetworkCoherence.classicalMixture n γ p q)} (1 / 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7babde4171be996b2a366806c75b02c092c082d4",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the classical optimization problem for every party count of at least two. It asks for a universal upper bound of one quarter and a mixture that attains it at each party count.",
+      "credit": "Fatemeh Bibak, Flavio Del Santo and Borivoje Dakić posed the conjecture in Quantum coherence in networks and reported numerical results for two through ten parties. Trureturing issue 21125 records the precise formulation. The cited Trureturing theorem establishes the full upper bound and attainment.",
+      "motivation": "The nonlinear coherence witness compares correlations in classical and quantum versions of a postselected ring network. The exact classical maximum gives the threshold for mixtures of two binary product distributions.",
+      "statement": "Fix an integer $n\\ge 2$. For $\\gamma\\in[0,1]$ and binary probability mass functions $p_i,q_i$ for $1\\le i\\le n$, define a distribution on strings $a\\in\\{0,1\\}^n$ by\n\n$$\nr(a)=\\gamma\\prod_{i=1}^{n}p_i(a_i)+(1-\\gamma)\\prod_{i=1}^{n}q_i(a_i).\n$$\n\nLet $E_n$ and $O_n$ be the sets of strings with even and odd Hamming weight, respectively. In each sum below, take all ordered pairs of distinct strings in the indicated set.\n\n$$\nC_n(r)=\\frac12\\left|\n\\sum_{\\substack{a,b\\in E_n\\\\a\\ne b}}r(a)r(b)\n-\n\\sum_{\\substack{a,b\\in O_n\\\\a\\ne b}}r(a)r(b)\n\\right|.\n$$\n\nProve that for every $n\\ge 2$, the maximum of $C_n(r)$ over these mixtures is $1/4$. That is, every admissible mixture has $C_n(r)\\le 1/4$, and some admissible mixture has $C_n(r)=1/4$.",
+      "title": "Bibak–Del Santo–Dakić conjecture on the classical network coherence maximum"
+    },
+    "zh": {
+      "contribution": "目标写明对每个至少为二的参与方数都要解的经典极值问题，要求所有允许的混合都以四分之一为上界，并且在每个这样的参与方数下都存在达到上界的混合。",
+      "credit": "Fatemeh Bibak、Flavio Del Santo 和 Borivoje Dakić 在《Quantum coherence in networks》中提出猜想，并报告了两方至十方的数值结果。Trureturing 第 21125 号议题记录了精确表述，所引 Trureturing 定理证明了全称上界和可达性。",
+      "motivation": "论文用非线性相干性见证量比较后选择环形网络中的经典与量子相关。两个二元乘积分布的混合能够达到的最大值，给出了该模型的精确经典阈值。",
+      "statement": "固定整数 $n\\ge 2$。取 $\\gamma\\in[0,1]$，对每个 $1\\le i\\le n$ 取二元概率质量函数 $p_i,q_i$。对串 $a\\in\\{0,1\\}^n$ 定义混合分布\n\n$$\nr(a)=\\gamma\\prod_{i=1}^{n}p_i(a_i)+(1-\\gamma)\\prod_{i=1}^{n}q_i(a_i).\n$$\n\n令 $E_n$ 和 $O_n$ 分别为汉明重量为偶数和奇数的串的集合。下式中，每个求和遍历相应集合内所有由不同串组成的有序对。\n\n$$\nC_n(r)=\\frac12\\left|\n\\sum_{\\substack{a,b\\in E_n\\\\a\\ne b}}r(a)r(b)\n-\n\\sum_{\\substack{a,b\\in O_n\\\\a\\ne b}}r(a)r(b)\n\\right|.\n$$\n\n证明对每个 $n\\ge 2$，$C_n(r)$ 在上述混合分布中的最大值都是 $1/4$。也就是说，每个允许的混合分布均满足 $C_n(r)\\le 1/4$，且至少有一个允许的混合分布满足 $C_n(r)=1/4$。",
+      "title": "Bibak–Del Santo–Dakić 关于经典网络相干性最大值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003629-95A1-BibakDelSantoDakicClassicalNetworkCoherenceBound",
+  "review_scope": {
+    "boundary_cases": "Two parties are included, as in Appendix A. The closed mixing interval includes both endpoints, and the local laws include deterministic binary outcomes. Counts of zero and one have no distinct strings of the same parity.",
+    "correspondence": {
+      "conclusion": "For each permitted party count, every attainable coherence merit is at most one quarter and an admissible mixture attains one quarter.",
+      "correspondence": "Lean uses Boolean strings, parity of the sum of Boolean bits, finite products and sums, and the greatest element of the set of attainable real merits.",
+      "definitions": "Equation 19 mixes two products of binary marginal laws with complementary weights. Equation 20 takes half the absolute difference of the even and odd distinct ordered pair sums.",
+      "hypotheses": "The party count is a natural number at least two. The real weight lies in the closed unit interval, and each of the two marginal laws at every coordinate is nonnegative and sums to one.",
+      "reviewer": "site-review-SNHQMRq7zuQEw5fx6-bHd2Adiu7RiRxcCHNuwdUljDA",
+      "scope": "The conjecture concerns the postselected classical ring model represented by the two product components in equation 19. The paper discusses the quantum value and physical realization separately.",
+      "source_statement": "In the paragraph after equation 21 on page five of arXiv version one, Bibak, Del Santo and Dakić conjecture that the classical maximum is one quarter for every party count in the network setting."
+    },
+    "dependencies": "The target imports Mathlib and defines its own binary probability law, parity, mixture and merit. The fixed Trureturing theorem is cited separately as the complete later proof.",
+    "domains": "The outer variable is a natural party count. A string is a function from its finite set of coordinates to two Boolean values, and all probabilities, weights and merits are real.",
+    "nonvacuity": "Deterministic binary laws give admissible mixtures for each allowed party count. Appendix A gives a two-party attaining instance, and the cited theorem supplies attainment at every allowed count.",
+    "preparer": "site-publication-7babde4171be996b2a366806c75b02c092c082d4",
+    "reviewer": "site-review-SNHQMRq7zuQEw5fx6-bHd2Adiu7RiRxcCHNuwdUljDA",
+    "source_sha256": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb",
+    "target_digest": "919efd4fb99206fa33477a9c155471889010384a883642988dd58db1176a733f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fatemeh Bibak",
+      "Flavio Del Santo",
+      "Borivoje Dakić"
+    ],
+    "locator": "Page 5 of arXiv:2407.11122v1, in the section “GENERALIZATION TO N-PARTY” beginning on page 4. The conjecture is in the paragraph beginning “We obtained classical bound” after equation 21. Equations 19 and 20 define the mixture and the coherence merit.",
+    "path": "README.md",
+    "prior_credit": "Fatemeh Bibak, Flavio Del Santo and Borivoje Dakić reported numerical optimization for two through ten parties and conjectured that one quarter is the maximum for every party count of at least two. Trureturing issue 21125 records the formulation. The cited Trureturing Lean theorem proves that every mixture of two binary product distributions has coherence merit at most one quarter and that this value is attained at every such party count.",
+    "revision": "7babde4171be996b2a366806c75b02c092c082d4",
+    "sha256": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb"
+  },
+  "source_digest": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb",
+  "sources": {
+    "README.md": {
+      "sha256": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef BibakNetworkCoherence.probability (p : Bool → ℝ) : Prop :=\n  (∀ b, 0 ≤ p b) ∧ (∑ b, p b) = 1\n\ndef BibakNetworkCoherence.parity {n : ℕ} (a : Fin n → Bool) : ℕ :=\n  (∑ i, (a i).toNat) % 2\n\nnoncomputable def BibakNetworkCoherence.classicalMixture\n    (n : ℕ) (γ : ℝ) (p q : Fin n → Bool → ℝ) (a : Fin n → Bool) : ℝ :=\n  γ * (∏ i, p i (a i)) + (1 - γ) * (∏ i, q i (a i))\n\nnoncomputable def BibakNetworkCoherence.coherenceMerit\n    (n : ℕ) (r : (Fin n → Bool) → ℝ) : ℝ :=\n  (1 / 2) * |(∑ a ∈ Finset.univ.filter (fun a => BibakNetworkCoherence.parity a = 0),\n    ∑ b ∈ Finset.univ.filter (fun b => BibakNetworkCoherence.parity b = 0),\n      if a ≠ b then r a * r b else 0) -\n    ∑ a ∈ Finset.univ.filter (fun a => BibakNetworkCoherence.parity a = 1),\n    ∑ b ∈ Finset.univ.filter (fun b => BibakNetworkCoherence.parity b = 1),\n      if a ≠ b then r a * r b else 0|\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    IsGreatest {c : ℝ | ∃ γ ∈ Set.Icc (0 : ℝ) 1, ∃ p q : Fin n → Bool → ℝ,\n      (∀ i, BibakNetworkCoherence.probability (p i)) ∧\n      (∀ i, BibakNetworkCoherence.probability (q i)) ∧\n      c = BibakNetworkCoherence.coherenceMerit n\n        (BibakNetworkCoherence.classicalMixture n γ p q)} (1 / 4)\n",
+    "state": "preparing",
+    "target_digest": "919efd4fb99206fa33477a9c155471889010384a883642988dd58db1176a733f"
+  },
+  "target_id": "proposition"
+}
