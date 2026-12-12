@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper explicitly treats two parties in Appendix A. At zero or one party the parity classes have at most one string each.",
+      "clause": "party-count",
+      "conclusion": "The maximum assertion is made separately for each eligible party count, including the first eligible count.",
+      "definitions": "The number of parties determines the finite coordinate type, and Boolean strings have exactly that many positions.",
+      "dependencies": "The guarded quantifier uses the natural number type and finite coordinate notation provided by Mathlib.",
+      "hypotheses": "The guard requires at least two parties and matches the range fixed in the preregistration from the paper’s network setting.",
+      "nonvacuity": "The domain includes two parties and continues through all greater natural counts. The guard allows infinitely many counts.",
+      "quantifiers": "The outer universal quantifier ranges over every natural party count at least two, with no upper cutoff.",
+      "scope_and_credit": "The original authors reported computations for two through ten parties and conjectured the extension to all party counts in their setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the weight interval are included, and a local law may put all its mass on one binary outcome.",
+      "clause": "admissible-laws",
+      "conclusion": "The admissibility tests specify precisely which weights and local laws may generate a candidate for the set of merits.",
+      "definitions": "Each local law maps the two Boolean values to real probabilities. The Lean predicate checks nonnegativity and normalization to one.",
+      "dependencies": "The target uses its own probability predicate, the finite sum on Bool and the standard closed interval on the reals.",
+      "hypotheses": "The mixing weight is in the real closed unit interval. Both families satisfy the probability predicate at every coordinate.",
+      "nonvacuity": "For any allowed count one can take all local laws to be point masses, and a weight in the closed unit interval is available.",
+      "quantifiers": "At any eligible count, the two local laws are supplied at every coordinate and tested at both binary outcomes.",
+      "scope_and_credit": "The admissible laws implement equation 19, with probabilities and the closed weight interval spelled out in the three-party case in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the endpoints of the weight interval the mixture becomes a single product. Deterministic marginals are admissible.",
+      "clause": "two-product-mixture",
+      "conclusion": "The resulting real-valued function of the string is precisely the classical distribution described in equation 19.",
+      "definitions": "The target multiplies the probabilities of the chosen bits across all coordinates in each family and combines the two products with complementary weights.",
+      "dependencies": "The finite product in Mathlib runs over the full coordinate type and both terms use the same chosen binary string.",
+      "hypotheses": "The hypotheses on the two binary probability families and the mixing weight are imposed where the target selects the mixture.",
+      "nonvacuity": "For example, both component laws can be concentrated on the all-zero string, yielding a valid mixture at every eligible count.",
+      "quantifiers": "For each eligible count and each admissible choice of weight and laws, the mixture is defined at every binary string.",
+      "scope_and_credit": "The two components correspond to the clockwise and counterclockwise cases described by Bibak, Del Santo and Dakić in equation 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every diagonal term is zero by definition, and a parity class with fewer than two strings contributes zero.",
+      "clause": "coherence-merit",
+      "conclusion": "The product of the two masses appears in each ordered pair, and the factor of one half accounts for the two orders of each distinct pair.",
+      "definitions": "Parity is the sum of the Boolean bits reduced modulo two. The merit is half the absolute difference of the even and odd sums.",
+      "dependencies": "The expression uses the finite universe of Boolean strings, parity filters, and the standard real absolute value.",
+      "hypotheses": "The merit accepts any real function on binary strings. The main target applies it to the admissible mixture defined above.",
+      "nonvacuity": "For two parties the distinct strings with bits both zero and bits both one already give a nonempty even pair sum.",
+      "quantifiers": "Each sum ranges over all ordered pairs in its respective parity class, excluding equality of the two strings.",
+      "scope_and_credit": "Equation 20 and the sentences immediately following it specify distinct pairs whose two entries both have the indicated parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound includes two parties, mixtures with an endpoint weight, and mixtures with deterministic local distributions.",
+      "clause": "sharp-upper-bound",
+      "conclusion": "The upper-bound condition of the greatest element says that every member of the set is at most one quarter.",
+      "definitions": "The set of attainable merits consists of the values of the parity merit evaluated on the specified two-product mixtures.",
+      "dependencies": "The upper-bound part of the greatest-element predicate uses the usual order on real numbers and the definitions in the target.",
+      "hypotheses": "An element of the set has witnesses satisfying the closed weight interval and all the local binary probability conditions.",
+      "nonvacuity": "Both families can be chosen to be deterministic at any allowed party count, so the upper bound quantifies over a populated set.",
+      "quantifiers": "For every eligible party count the upper bound applies to every real merit witnessed by an admissible weight and two families of laws.",
+      "scope_and_credit": "The original paper conjectures the uniform classical maximum. The fixed Trureturing result proves the bound for this full class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper treats the two-party case in Appendix A. The registered claim includes that boundary case and each larger count.",
+      "clause": "attainment",
+      "conclusion": "The membership part of the greatest-element predicate requires an admissible mixture with merit equal to one quarter.",
+      "definitions": "Membership in the attainable set requires a mixing weight and both families of laws whose mixture has the claimed merit.",
+      "dependencies": "Attainment uses the membership component of the greatest-element predicate on the real set defined in the target.",
+      "hypotheses": "The attaining mixture must satisfy the same closed interval and coordinatewise probability requirements as every other admissible mixture.",
+      "nonvacuity": "The fixed result supplies attainment at each allowed count. Its registered witnesses use equal mixing and point masses on two distinct even strings.",
+      "quantifiers": "For each party count at least two, the witnesses for attainment are allowed to depend on that party count.",
+      "scope_and_credit": "Attainment is part of the original authors’ maximum claim. The later Trureturing proof establishes that part as well as the bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "126f76459789fd1c310f578891ee059dbe6dbdc442121d0670725ac1f26213b2",
+  "repository": "lean4human/L4H-20261210-003629-95A1-BibakDelSantoDakicClassicalNetworkCoherenceBound",
+  "reviewer_operation": "site-review-SNHQMRq7zuQEw5fx6-bHd2Adiu7RiRxcCHNuwdUljDA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture is the last assertion in the paragraph after equation 21 on page five of arXiv version one. The clauses account for the party-count range, the binary probability laws and closed weight interval, the mixture of equation 19, the ordered pair merit of equation 20, and both the bound and attainment in the same class of mixtures. The paper’s quantum result in equation 21 is a separate comparison. Appendix A anchors the two-party case and Appendix B spells out the probability constraints for the three-party formula.",
+  "source_digest": "ea3efb923108fbfd40bda98fe7d5e5f6a52b7728904bc07eda5e3ca9034a1abb",
+  "target_id": "proposition"
+}
